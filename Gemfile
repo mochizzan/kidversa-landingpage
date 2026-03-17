@@ -67,6 +67,6 @@ end
 
 gem "inertia_rails", "~> 3.17"
 
-gem "vite_rails", "~> 3.0"
+gem "vite_rails", "~> 3.10"
 
 gem "sitemap_generator", "~> 6.3"
