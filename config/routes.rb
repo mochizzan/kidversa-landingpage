@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   get "galeri", to: "galeri#index"
   get "contact", to: "contact#index"
   get "about", to: "about#index"
+  get "product", to: "product#index"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

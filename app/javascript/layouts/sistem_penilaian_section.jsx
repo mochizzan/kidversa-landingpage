@@ -1,6 +1,7 @@
 import { Flex } from "antd";
 import Text from "antd/es/typography/Text";
 import Title from "antd/es/typography/Title";
+import { LinkOutlined, EyeOutlined } from "@ant-design/icons";
 
 const DataSistemPenilaian = [
   {
@@ -46,6 +47,7 @@ const DataSistemPenilaian = [
 ];
 
 const ACCENT = "#4096ff";
+const ACCENT_LIGHT = "#4096ff15";
 const CARD_BG = "#ffffff";
 const TEXT_PRIMARY = "#1a2332";
 const TEXT_SECONDARY = "#556678";
@@ -450,6 +452,97 @@ function SistemPenilaianSection() {
             <MobileTimelineCard key={i} item={item} index={i} />
           ))}
         </div>
+
+        {/* Contoh App Card */}
+        <a
+          href="http://app.kidversa.fun"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 20,
+            maxWidth: 520,
+            width: "100%",
+            margin: "0 auto",
+            padding: "22px 28px",
+            borderRadius: 16,
+            background: CARD_BG,
+            border: `1px solid ${ACCENT}30`,
+            boxShadow: "0 4px 20px rgba(0, 0, 0, 0.06)",
+            textDecoration: "none",
+            transition: "all 0.3s ease",
+            cursor: "pointer",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "translateY(-4px)";
+            e.currentTarget.style.boxShadow =
+              "0 12px 36px rgba(64, 150, 255, 0.18)";
+            e.currentTarget.style.borderColor = ACCENT;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.06)";
+            e.currentTarget.style.borderColor = `${ACCENT}30`;
+          }}
+        >
+          <div
+            style={{
+              width: 52,
+              height: 52,
+              borderRadius: 14,
+              background: ACCENT_LIGHT,
+              color: ACCENT,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 22,
+              flexShrink: 0,
+            }}
+          >
+            <EyeOutlined />
+          </div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <Text
+              strong
+              style={{
+                display: "block",
+                fontSize: 16,
+                color: TEXT_PRIMARY,
+                fontFamily: "'Quicksand', sans-serif",
+                fontWeight: 700,
+                marginBottom: 2,
+              }}
+            >
+              Contoh Aplikasi
+            </Text>
+            <Text
+              style={{
+                fontSize: 13,
+                color: TEXT_SECONDARY,
+                fontFamily: "'Quicksand', sans-serif",
+              }}
+            >
+              app.kidversa.fun
+            </Text>
+          </div>
+          <div
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 10,
+              background: ACCENT,
+              color: "#fff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 14,
+              flexShrink: 0,
+            }}
+          >
+            <LinkOutlined />
+          </div>
+        </a>
       </Flex>
 
       <style>{`

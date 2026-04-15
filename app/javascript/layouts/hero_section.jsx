@@ -71,7 +71,7 @@ export function HeroSection() {
             `,
           }}
         >
-          Interactive Disaster Education <br />
+          Interactive Education <br />
           <span style={{ color: "rgba(255, 255, 255, 0.75)", fontWeight: 600 }}>
             System for Early Childhood
           </span>
