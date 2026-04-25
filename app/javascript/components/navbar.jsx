@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import logo from "../assets/images/icon.png";
 import { Link, usePage } from "@inertiajs/react";
+import { isMobile } from "react-device-detect";
 
 const ACCENT = "#4096ff";
 
@@ -18,12 +19,27 @@ export function Navbar() {
   }, []);
 
   const isLight = scrolled;
+  
+  const navPadding = isMobile
+    ? isLight ? "8px 16px" : "12px 20px"
+    : isLight ? "12px 32px" : "15px 28px";
 
-  // ✅ Style untuk link navigasi
+  const ulGap = isMobile
+    ? isLight ? 10 : 14
+    : isLight ? 18 : 24;
+
+  const imgWidth = isMobile
+    ? isLight ? 24 : 32
+    : isLight ? 28 : 38;
+
+  const linkFontSize = isMobile
+    ? isLight ? 11 : 12
+    : isLight ? 13 : 14;
+
   const linkStyle = (active) => ({
     color: active ? ACCENT : "inherit",
     textDecoration: "none",
-    fontSize: isLight ? 13 : 14,
+    fontSize: linkFontSize,
     fontWeight: 600,
     fontFamily: "'Quicksand', sans-serif",
     transition: "all 0.3s ease",
@@ -38,7 +54,7 @@ export function Navbar() {
         position: "fixed",
         top: isLight ? 12 : 24,
         left: "50%",
-        transform: "translateX(-50%)", // ✅ Center horizontal
+        transform: "translateX(-50%)", 
         zIndex: 999,
         borderRadius: isLight ? 16 : 20,
         transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -54,27 +70,25 @@ export function Navbar() {
           ? "0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7)"
           : "0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
         color: isLight ? "#1a2332" : "#ffffffd9",
-        padding: isLight ? "12px 32px" : "15px 28px",
+        padding: navPadding,
       }}
     >
-      {/* ✅ LAYOUT VERTIKAL (TETAP) */}
       <div
         style={{
           display: "flex",
-          flexDirection: "column", // ✅ SELALU VERTIKAL
+          flexDirection: "column",
           alignItems: "center",
-          gap: isLight ? 4 : 8, // ✅ Jarak logo-menu
+          gap: isLight ? 4 : 8,
           transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
         }}
       >
-        {/* ✅ LOGO DI ATAS (POSISI TETAP) */}
         <div style={{ display: "flex", justifyContent: "center" }}>
           <Link href="/" style={{ textDecoration: "none" }}>
             <img
               src={logo}
               alt="Logo"
               style={{
-                width: isLight ? 28 : 38, // ✅ 38px DEFAULT → 28px SAAT SCROLL
+                width: imgWidth,
                 height: "auto",
                 borderRadius: "100%",
                 transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -86,7 +100,6 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* ✅ MENU NAVIGASI HORIZONTAL DI BAWAH */}
         <ul
           style={{
             display: "flex",
@@ -96,9 +109,8 @@ export function Navbar() {
             alignItems: "center",
             margin: 0,
             padding: 0,
-            gap: isLight ? 18 : 24, // ✅ Jarak antar menu
-            backgroundColor: "transparent",
-            flexWrap: "nowrap",
+            gap: ulGap,
+            flexWrap: isMobile ? "wrap" : "nowrap",
           }}
         >
           <li>
@@ -128,43 +140,6 @@ export function Navbar() {
           </li>
         </ul>
       </div>
-
-      {/* ✅ RESPONSIVE STYLES */}
-      <style>{`
-        @media (max-width: 768px) {
-          nav {
-            max-width: calc(100% - 24px) !important;
-            padding: ${scrolled ? "10px 24px" : "16px 32px"} !important;
-          }
-          
-          ul {
-            gap: ${scrolled ? "14px" : "20px"} !important;
-            flex-wrap: wrap;
-          }
-          
-          img {
-            width: ${scrolled ? "26px" : "34px"} !important;
-          }
-        }
-
-        @media (max-width: 480px) {
-          nav {
-            padding: ${scrolled ? "8px 16px" : "12px 20px"} !important;
-          }
-          
-          ul {
-            gap: ${scrolled ? "10px" : "14px"} !important;
-          }
-          
-          a {
-            font-size: ${scrolled ? "11px" : "12px"} !important;
-          }
-          
-          img {
-            width: ${scrolled ? "24px" : "32px"} !important;
-          }
-        }
-      `}</style>
     </nav>
   );
 }

@@ -8,6 +8,7 @@ import CollaborationSection from "../../layouts/collaboration_section";
 import FooterSection from "../../layouts/footer_section";
 import ProductSection from "../../layouts/product_section";
 import { Head } from "@inertiajs/react";
+import { VideoProfileSection } from "../../layouts/video_profile_section";
 
 function Home() {
   return (
@@ -18,6 +19,7 @@ function Home() {
       <Flex vertical align="center">
         <Navbar />
         <HeroSection />
+        <VideoProfileSection />
         <AboutSection />
         <WhySection />
         <ProductSection />

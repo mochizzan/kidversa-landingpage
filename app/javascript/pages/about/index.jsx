@@ -1,17 +1,16 @@
-import { Card, Flex, Space, Divider, Typography, Row, Col, Tag } from "antd";
+import { Card, Flex, Space, Divider, Typography, Row, Col } from "antd";
 import { Navbar } from "../../components/navbar";
-import { useState } from "react";
 import {
   SafetyOutlined,
-  TeamOutlined,
   GlobalOutlined,
   BookOutlined,
   RocketOutlined,
   CheckCircleFilled,
 } from "@ant-design/icons";
-import { Meta } from "antd/es/list/Item";
 import { FooterSection2 } from "../../layouts/footer_section_2";
 import { Head } from "@inertiajs/react";
+import { OrgCard } from "./org_card";
+import { AdvisorCard } from "./advisor_card";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -42,49 +41,244 @@ const DataMisi = [
   },
 ];
 
-function ProfileCard({ anggota }) {
-  const [hovered, setHovered] = useState(false);
+function OrgChart({ anggota }) {
+  const findByName = (searchName) =>
+    anggota.find((a) =>
+      a.nama.toLowerCase().includes(searchName.toLowerCase())
+    );
+
+  const ceo = findByName("Aziizah");
+
+  const directReports = [
+    findByName("Anin"),
+    findByName("Nadya"),
+    findByName("Maharani"),
+    findByName("Thorik") || findByName("Atthariq"),
+    findByName("Izan") || findByName("Mochamad"),
+  ].filter(Boolean);
+
+  const subReports = [
+    findByName("Imut") || findByName("Fatih"),
+    findByName("Avries") || findByName("Rayhan"),
+  ].filter(Boolean);
+
+  const izzanIndex = directReports.findIndex(
+    (a) =>
+      a?.nama?.toLowerCase().includes("izan") ||
+      a?.nama?.toLowerCase().includes("mochamad")
+  );
+
+  const LINE_COLOR = "#d0daea";
+  const LINE_THICKNESS = 2;
+
   return (
-    <Card
-      hoverable
-      styles={{
-        body: { padding: 0 },
-      }}
+    <div
       style={{
-        display: "flex",
-        flexDirection: "column",
-        width: 200,
-        height: 250,
-        background: `url(${anggota.image})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        justifyContent: "flex-end",
+        width: "100%",
+        overflowX: "auto",
+        paddingBottom: 24,
+        WebkitOverflowScrolling: "touch",
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
     >
-      <Meta
-        title={anggota.nama}
-        description={anggota.jabatan}
+      <div
         style={{
-          color: "#fff",
-          background:
-            "linear-gradient(0deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%)",
-          padding: 24,
-          backdropFilter: hovered ? "blur(3px)" : "blur(1px)",
-          borderRadius: hovered ? 8 : "0 0 8px 8px",
-          transition: "0.2s ease",
-          height: hovered ? 240 : 100,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          alignItems: "center",
+          minWidth: 1150,
+          padding: "0 24px",
+          gap: 0,
         }}
-      />
-    </Card>
+      >
+        {ceo && <OrgCard anggota={ceo} size="lg" highlight />}
+
+        <div
+          style={{ width: LINE_THICKNESS, height: 40, background: LINE_COLOR }}
+        />
+
+        <div style={{ position: "relative", width: "100%" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: 0,
+              alignItems: "flex-start",
+              position: "relative",
+            }}
+          >
+            {directReports.map((person, idx) => {
+              const isFirst = idx === 0;
+              const isLast = idx === directReports.length - 1;
+              const isIzzan = idx === izzanIndex;
+              const hasSubReports = isIzzan && subReports.length > 0;
+
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    flex: hasSubReports ? 2.5 : 1,
+                    minWidth: hasSubReports ? 380 : 190,
+                    position: "relative",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "100%",
+                      height: 40,
+                      display: "flex",
+                      alignItems: "flex-start",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {!isFirst && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          top: 0,
+                          width: "50%",
+                          height: LINE_THICKNESS,
+                          background: LINE_COLOR,
+                        }}
+                      />
+                    )}
+                    {!isLast && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          right: 0,
+                          top: 0,
+                          width: "50%",
+                          height: LINE_THICKNESS,
+                          background: LINE_COLOR,
+                        }}
+                      />
+                    )}
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: 0,
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        width: LINE_THICKNESS,
+                        height: "100%",
+                        background: LINE_COLOR,
+                      }}
+                    />
+                  </div>
+
+                  <OrgCard anggota={person} size="md" highlight={isIzzan} />
+
+                  {hasSubReports && (
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        width: "100%",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: LINE_THICKNESS,
+                          height: 32,
+                          background: LINE_COLOR,
+                        }}
+                      />
+                      <div
+                        style={{
+                          display: "flex",
+                          gap: 0,
+                          alignItems: "flex-start",
+                          justifyContent: "center",
+                          width: "100%",
+                        }}
+                      >
+                        {subReports.map((sub, si) => {
+                          const isSubFirst = si === 0;
+                          const isSubLast = si === subReports.length - 1;
+                          return (
+                            <div
+                              key={si}
+                              style={{
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "center",
+                                flex: 1,
+                              }}
+                            >
+                              <div
+                                style={{
+                                  position: "relative",
+                                  width: "100%",
+                                  height: 32,
+                                }}
+                              >
+                                {!isSubFirst && (
+                                  <div
+                                    style={{
+                                      position: "absolute",
+                                      left: 0,
+                                      top: 0,
+                                      width: "50%",
+                                      height: LINE_THICKNESS,
+                                      background: LINE_COLOR,
+                                    }}
+                                  />
+                                )}
+                                {!isSubLast && (
+                                  <div
+                                    style={{
+                                      position: "absolute",
+                                      right: 0,
+                                      top: 0,
+                                      width: "50%",
+                                      height: LINE_THICKNESS,
+                                      background: LINE_COLOR,
+                                    }}
+                                  />
+                                )}
+                                <div
+                                  style={{
+                                    position: "absolute",
+                                    top: 0,
+                                    left: "50%",
+                                    transform: "translateX(-50%)",
+                                    width: LINE_THICKNESS,
+                                    height: "100%",
+                                    background: LINE_COLOR,
+                                  }}
+                                />
+                              </div>
+                              <OrgCard anggota={sub} size="sm" />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 function About({ data_image_team }) {
+  const advisorGroup = data_image_team?.find((g) =>
+    g.kategori?.toLowerCase().includes("penasihat")
+  );
+  const operationalGroup = data_image_team?.find((g) =>
+    g.kategori?.toLowerCase().includes("pelaksana")
+  );
+
   return (
     <>
       <Head>
@@ -168,7 +362,8 @@ function About({ data_image_team }) {
                 fontFamily: "'Quicksand', sans-serif",
               }}
             >
-              Platform edukasi kebencanaan interaktif untuk Pendidikan Anak usia dini.
+              Platform edukasi kebencanaan interaktif untuk Pendidikan Anak usia
+              dini.
             </Paragraph>
           </Space>
 
@@ -210,7 +405,6 @@ function About({ data_image_team }) {
                       Mewujudkan Generasi Tangguh
                     </Title>
                   </div>
-
                   <Divider
                     style={{
                       margin: "8px 0",
@@ -220,7 +414,6 @@ function About({ data_image_team }) {
                       opacity: 0.3,
                     }}
                   />
-
                   <Paragraph
                     style={{
                       margin: 0,
@@ -276,12 +469,12 @@ function About({ data_image_team }) {
                 Langkah-langkah Strategis
               </Title>
             </Space>
-
             <Row gutter={[24, 24]} justify="center">
               {DataMisi.map((item, index) => (
                 <Col xs={24} sm={12} lg={8} key={index}>
                   <Card
                     bordered={false}
+                    hoverable
                     style={{
                       height: "100%",
                       borderRadius: 16,
@@ -290,7 +483,6 @@ function About({ data_image_team }) {
                       transition: "all 0.3s ease",
                     }}
                     bodyStyle={{ padding: 28 }}
-                    hoverable
                   >
                     <Space direction="vertical" size="middle">
                       <div
@@ -338,49 +530,194 @@ function About({ data_image_team }) {
             </Row>
           </Space>
 
-          <Divider style={{ margin: "24px 0", opacity: 0.5 }} />
+          <Divider style={{ margin: "24px 0 64px", opacity: 0.5 }} />
 
-          <Space direction="vertical" size="large" style={{ width: "100%" }}>
-            <Title
-              level={2}
-              style={{
-                textAlign: "center",
-                margin: 0,
-                color: TEXT_PRIMARY,
-                fontFamily: "'Quicksand', sans-serif",
-                fontWeight: 700,
-              }}
+          <Space direction="vertical" size={64} style={{ width: "100%" }}>
+            <Space
+              direction="vertical"
+              align="center"
+              size="small"
+              style={{ width: "100%" }}
             >
-              Meet the Team
-            </Title>
+              <Text
+                strong
+                style={{
+                  color: ACCENT,
+                  fontSize: 14,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.15em",
+                  fontFamily: "'Quicksand', sans-serif",
+                }}
+              >
+                Tim Kami
+              </Text>
+              <Title
+                level={2}
+                style={{
+                  margin: 0,
+                  color: TEXT_PRIMARY,
+                  fontFamily: "'Quicksand', sans-serif",
+                  fontWeight: 700,
+                  textAlign: "center",
+                }}
+              >
+                Meet the Team
+              </Title>
+            </Space>
 
-            <Space direction="vertical" size={48} style={{ width: "100%" }}>
-              {data_image_team.map((val, i) => (
-                <Space
-                  key={`${val.kategori}-${i}`}
-                  direction="vertical"
-                  align="center"
-                  size="large"
-                  style={{ width: "100%" }}
+            {operationalGroup && (
+              <div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 16,
+                    marginBottom: 32,
+                  }}
                 >
-                  <Title
-                    level={4}
+                  <div
                     style={{
-                      color: TEXT_PRIMARY,
-                      fontFamily: "'Quicksand', sans-serif",
-                      margin: 0,
+                      width: 4,
+                      height: 32,
+                      borderRadius: 2,
+                      background: `linear-gradient(180deg, #34d399, ${ACCENT})`,
+                      flexShrink: 0,
                     }}
-                  >
-                    {val.kategori}
-                  </Title>
-                  <Flex wrap="wrap" justify="center" gap={24}>
-                    {val.anggota.map((val2, i2) => (
-                      <ProfileCard key={i2} anggota={val2} />
+                  />
+                  <div>
+                    <Title
+                      level={3}
+                      style={{
+                        margin: 0,
+                        color: TEXT_PRIMARY,
+                        fontFamily: "'Quicksand', sans-serif",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {operationalGroup.kategori}
+                    </Title>
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        color: TEXT_SECONDARY,
+                        fontFamily: "'Quicksand', sans-serif",
+                      }}
+                    >
+                      Struktur organisasi pelaksana teknis Kidversa
+                    </Text>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: "#fff",
+                    borderRadius: 20,
+                    padding: "40px 24px 48px",
+                    boxShadow: "0 2px 16px rgba(0,0,0,0.05)",
+                  }}
+                >
+                  <OrgChart anggota={operationalGroup.anggota} />
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: 24,
+                    marginTop: 20,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  {[
+                    { color: ACCENT, label: "CEO & Lead" },
+                    { color: TEXT_SECONDARY, label: "Tim Pelaksana" },
+                  ].map((item, i) => (
+                    <div
+                      key={i}
+                      style={{ display: "flex", alignItems: "center", gap: 8 }}
+                    >
+                      <div
+                        style={{
+                          width: 10,
+                          height: 10,
+                          borderRadius: "50%",
+                          background: item.color,
+                        }}
+                      />
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          color: TEXT_SECONDARY,
+                          fontFamily: "'Quicksand', sans-serif",
+                        }}
+                      >
+                        {item.label}
+                      </Text>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {advisorGroup && (
+              <div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 16,
+                    marginBottom: 32,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 4,
+                      height: 32,
+                      borderRadius: 2,
+                      background: `linear-gradient(180deg, ${ACCENT}, #a78bfa)`,
+                      flexShrink: 0,
+                    }}
+                  />
+                  <div>
+                    <Title
+                      level={3}
+                      style={{
+                        margin: 0,
+                        color: TEXT_PRIMARY,
+                        fontFamily: "'Quicksand', sans-serif",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {advisorGroup.kategori}
+                    </Title>
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        color: TEXT_SECONDARY,
+                        fontFamily: "'Quicksand', sans-serif",
+                      }}
+                    >
+                      Semua penasihat memiliki peran dan kontribusi yang setara
+                    </Text>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: "#fff",
+                    borderRadius: 20,
+                    padding: "32px 24px",
+                    boxShadow: "0 2px 16px rgba(0,0,0,0.05)",
+                  }}
+                >
+                  <Flex wrap="wrap" justify="center" gap={32}>
+                    {advisorGroup.anggota.map((person, i) => (
+                      <AdvisorCard key={i} anggota={person} />
                     ))}
                   </Flex>
-                </Space>
-              ))}
-            </Space>
+                </div>
+              </div>
+            )}
           </Space>
         </main>
 

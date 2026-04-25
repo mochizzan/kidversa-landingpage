@@ -2,18 +2,13 @@ class AboutController < ApplicationController
   def index
     image_team = [
       {
-        kategori: "Manajemen Utama",
+        kategori: "Penasihat & Perancang Strategi",
         anggota: [
           {
             nama: "Dr. Bayu Rima Aditya, S.T., M.T. ",
-            jabatan: "Team Leader",
+            jabatan: "Technical Advisor",
             profile: "pak_bayu.png"
-          }
-        ]
-      },
-      {
-        kategori: "Penasihat & Perancang Strategi",
-        anggota: [
+          },
           {
             nama: "Yudha Ginanjar S.T",
             jabatan: "Technical Advisor",
@@ -21,9 +16,24 @@ class AboutController < ApplicationController
 
           },
           {
+            nama: "Yanuar Rahman, S.Ds., M.Ds.",
+            jabatan: "Technical Advisor",
+            profile: "pa_yanuar.png"
+          },
+          {
+            nama: "Aditya Permadi M.T",
+            jabatan: "Technical Advisor",
+            profile: "pak_adit.png"
+          },
+          {
             nama: "Andrisyah M.Pd",
-            jabatan: "Pedagogy Designer",
+            jabatan: "Technical Advisor",
             profile: "bu_anis.png"
+          },
+          {
+            nama: "Elin Herlina S.Pd",
+            jabatan: "Technical Advisor",
+            profile: "elin_h.png"
           }
         ]
       },
@@ -31,44 +41,44 @@ class AboutController < ApplicationController
         kategori: "Pelaksana Teknis",
         anggota: [
           {
-            nama: "Yanuar Rahman, S.Ds., M.Ds.",
-            jabatan: "Visual Designer",
-            profile: "pa_yanuar.png"
+            nama: "Aziizah Nurul Amini",
+            jabatan: "CEO",
+            profile: "aziizah.png"
           },
           {
-            nama: "Aditya Permadi M.T",
-            jabatan: "E-Learning Developer",
-            profile: "pak_adit.png"
+            nama: "Anindia Agusta Ken Nadila",
+            jabatan: "Administration & Operations",
+            profile: "anin.png"
+          },
+          {
+            nama: "Nadyatul Fakhirah",
+            jabatan: "Marketing & Branding",
+            profile: "nadya.png"
+          },
+          {
+            nama: "Maharani",
+            jabatan: "Content & Education",
+            profile: "maharani.png"
           },
           {
             nama: "Atthariq Insanulhaq Supiana",
-            jabatan: "Game Development",
+            jabatan: "Game Developer",
             profile: "thoriq.png"
           },
           {
             nama: "Mochamad Izzan Firasyansyah",
-            jabatan: "Full Stack Developer",
+            jabatan: "Lead Web Developer",
             profile: "izzan.png"
           },
           {
             nama: "Fatih Mutrovin",
-            jabatan: "Business Development",
+            jabatan: "UI/UX Designer",
             profile: "negan.png"
           },
           {
-            nama: "Aziizah Nurul Amini",
-            jabatan: "Business Development",
-            profile: "aziizah.png"
-          },
-          {
-            nama: "Nadyatul Fakhirah",
-            jabatan: "Business Development",
-            profile: "nadya.png"
-          },
-          {
-            nama: "Anindia Agusta Ken Nadila",
-            jabatan: "Secretary",
-            profile: "anin.png"
+            nama: "Rayhan Avries Syifaul Azmi",
+            jabatan: "Junior Web Developer",
+            profile: "avries.png"
           }
         ]
       }

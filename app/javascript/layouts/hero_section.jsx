@@ -1,5 +1,5 @@
 import { Flex } from "antd";
-import image_g from "../assets/images/image1_g.png";
+import image_g from "../assets/images/icon.png";
 
 export function HeroSection() {
   return (
@@ -91,7 +91,7 @@ export function HeroSection() {
             marginTop: 12,
             padding: "12px 32px",
             borderRadius: 999,
-            background: "rgba(255, 255, 255, 0.12)",
+            background: "rgba(110, 110, 110, 0.12)",
             color: "#ffffff",
             fontSize: 14,
             fontWeight: 600,
