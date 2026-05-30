@@ -28,8 +28,8 @@ const productImages = [
 
 const kontenFeatures = [
   "Animasi ramah anak",
-  "6 Topik Bencana Alam",
-  "Simulasi interaktif",
+  "Beragam topik pembelajaran",
+  "Simulasi, interaktif",
   "Evaluasi berbasis permainan",
 ];
 
@@ -140,8 +140,7 @@ function ProductSection() {
               fontFamily: "'Quicksand', sans-serif",
             }}
           >
-            Hardware interaktif dilengkapi konten edukasi kebencanaan dan
-            software manajemen pendidikan yang terintegrasi.
+            Hardware interaktif yang dilengkapi dengan beragam konten edukatif serta software manajemen pendidikan yang terintegrasi.
           </Text>
         </Flex>
 

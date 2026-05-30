@@ -20,11 +20,11 @@ const TEXT_SECONDARY = "#556678";
 
 const DataMisi = [
   {
-    text: "Mengembangkan platform edukasi kebencanaan yang interaktif, menarik, dan mudah digunakan oleh anak usia dini.",
+    text: "Mengembangkan platform edukasi yang interaktif, menarik, dan mudah digunakan oleh anak usia dini.",
     icon: <RocketOutlined />,
   },
   {
-    text: "Membantu guru, sekolah, dan institusi pendidikan dalam menyampaikan materi mitigasi bencana secara efektif dan menyenangkan.",
+    text: "Membantu guru, sekolah, dan institusi pendidikan dalam menyampaikan materi pembelajaran secara efektif dan menyenangkan.",
     icon: <BookOutlined />,
   },
   {
@@ -32,11 +32,11 @@ const DataMisi = [
     icon: <CheckCircleFilled />,
   },
   {
-    text: "Menumbuhkan kesadaran dan kesiapsiagaan bencana pada anak melalui pendekatan bermain dan teknologi.",
+    text: "Menumbuhkan kesadaran, keterampilan, dan kesiapan anak melalui pendekatan belajar berbasis bermain dan teknologi.",
     icon: <SafetyOutlined />,
   },
   {
-    text: "Memperluas akses edukasi kebencanaan dengan bekerja sama dengan sekolah dan berbagai institusi pendidikan.",
+    text: "Memperluas akses pendidikan dengan bekerja sama dengan sekolah dan berbagai institusi pendidikan.",
     icon: <GlobalOutlined />,
   },
 ];
@@ -362,8 +362,7 @@ function About({ data_image_team }) {
                 fontFamily: "'Quicksand', sans-serif",
               }}
             >
-              Platform edukasi kebencanaan interaktif untuk Pendidikan Anak usia
-              dini.
+              Platform pembelajaran interaktif untuk pendidikan anak usia dini yang dirancang untuk mendukung proses belajar yang lebih menyenangkan dan efektif.
             </Paragraph>
           </Space>
 
@@ -424,9 +423,7 @@ function About({ data_image_team }) {
                       maxWidth: 700,
                     }}
                   >
-                    Mewujudkan generasi anak yang sadar dan siap menghadapi
-                    bencana melalui pembelajaran interaktif berbasis teknologi
-                    sejak usia dini.
+                    Mewujudkan generasi anak yang cerdas, kreatif, dan siap menghadapi berbagai situasi melalui pembelajaran interaktif berbasis teknologi sejak usia dini.
                   </Paragraph>
                 </Space>
               </Card>

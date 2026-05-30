@@ -170,10 +170,7 @@ export function WhySection() {
                 textAlign: "center",
               }}
             >
-              Kidversa bukan sekadar media pembelajaran, tetapi sistem edukasi
-              mitigasi bencana terintegrasi yang dirancang khusus untuk
-              kebutuhan anak usia dini, dengan keseimbangan antara kualitas,
-              fitur, dan keterjangkauan.
+              Kidversa bukan sekadar media pembelajaran, tetapi sistem edukasi terintegrasi yang dirancang khusus untuk kebutuhan anak usia dini, dengan keseimbangan antara kualitas, fitur, dan keterjangkauan.
             </Text>
           </Flex>
 

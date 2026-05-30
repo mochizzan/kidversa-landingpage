@@ -11,7 +11,7 @@ const DataAbout = [
   {
     title: "Fokus Utama",
     content: [
-      "Pembelajaran edukasi kebencanaan yang mudah dipahami anak",
+      "Pembelajaran edukatif interaktif yang mudah dipahami anak melalui pendekatan yang menyenangkan dan sesuai dengan tahap perkembangan mereka.",
       "Sistem penilaian digital terintegrasi",
       "Penyusunan narasi rapor otomatis berbasis AI",
       "Akses transparan bagi orang tua",
@@ -187,9 +187,7 @@ export function AboutSection() {
               color: "#666",
             }}
           >
-            Kidversa adalah Interactive Digital Storytelling-based Learning yang
-            dirancang untuk meningkatkan pemahaman kesiapsiagaan anak melalui
-            pendekatan visual, simulatif, dan terstruktur.
+            Kidversa adalah Interactive Digital Storytelling-based Learning untuk mendukung pembelajaran anak usia dini secara interaktif dan menyenangkan.
           </Text>
         </Flex>
 

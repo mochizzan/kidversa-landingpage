@@ -18,8 +18,12 @@ class GaleriController < ApplicationController
         src: "tk_langgeng_garjita.jpeg"
       },
       {
-        title: "Yogyakarta",
+        title: "UPY",
         src: "Yogyakarta.jpeg"
+      },
+      {
+        title: "Balai Kota Bandung",
+        src: "balaikota_bandung.jpeg"
       }
     ]
 
